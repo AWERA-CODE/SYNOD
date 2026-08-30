@@ -1,7 +1,7 @@
 # SYNOD
 
 SYNOD is a focused collaborative coding workspace. Users can work in the same realtime code editor and leave shared notes for the next session.
-
+Live demo - https://synod-c9462.web.app/
 ## Stack
 
 - React, TypeScript, and Vite
