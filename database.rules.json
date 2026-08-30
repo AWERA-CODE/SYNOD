@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "collaboration": {
+      "$roomId": {
+        "presence": {
+          ".read": "auth != null",
+          "$uid": {
+            ".read": "auth != null",
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.hasChildren(['clientId', 'name', 'color', 'activePanel'])"
+          }
+        },
+        "updates": {
+          ".read": "auth != null",
+          "$updateId": {
+            ".write": "auth != null",
+            ".validate": "newData.hasChildren(['sender', 'update'])"
+          }
+        },
+        "syncRequests": {
+          ".read": "auth != null",
+          "$requestId": {
+            ".write": "auth != null",
+            ".validate": "newData.hasChild('sender')"
+          }
+        }
+      }
+    }
+  }
+}
